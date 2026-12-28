@@ -16,9 +16,33 @@ function localGenerate(difficulty) {
     const i = Math.floor(Math.random() * h * w);
     if (g[3 + i] !== 9) { g[3 + i] = 9; placed++; }
   }
-  for (let i = 0; i < h * w; i++) {
-    if (g[3 + i] !== 9) g[3 + i] = neighbours(g, i).filter(j => g[3 + j] === 9).length;
+  updateCounts(g);
+  return g;
+}
+
+const isBomb = (g, i) => (g[3 + i] & 0x0f) === 9;
+
+// Write the number of neighbouring bombs on every other square, leaving bits 4-5 alone
+function updateCounts(g) {
+  for (let i = 0; i < g.length - 3; i++) {
+    if (isBomb(g, i)) continue;
+    const count = neighbours(g, i).filter(j => isBomb(g, j)).length;
+    g[3 + i] = (g[3 + i] & 0xf0) | count;
   }
+}
+
+// The first reveal is never a bomb: if it would be, that bomb moves to a free square
+function makeFirstRevealSafe(grid, square) {
+  const started = grid.slice(3).some(cell => cell & 0x10);
+  if (started || !isBomb(grid, square) || (grid[3 + square] & 0x20)) return grid;
+  const g = new Uint8Array(grid);
+  let target;
+  do {
+    target = Math.floor(Math.random() * (g.length - 3));
+  } while (isBomb(g, target));
+  g[3 + target] = (g[3 + target] & 0xf0) | 9;
+  g[3 + square] &= 0xf0;
+  updateCounts(g);
   return g;
 }
 
@@ -51,6 +75,11 @@ function localFlag(grid, square) {
   return g;
 }
 
+
+// Won when every square without a bomb is revealed
+function isWon(grid) {
+  return grid[0] === 0 && grid.slice(3).every(cell => (cell & 0x0f) === 9 || (cell & 0x10));
+}
 
 // Generate the board based on difficulty
 async function generateBoard(difficulty) {
@@ -144,19 +173,26 @@ function mineSweeperLogic(byteArray) {
     }
     boardContainer.appendChild(rowElement);
   }
-  console.log(bombRevealed);
 
+  document.getElementById('flagCount').textContent = boardData.filter(cell => cell & 0b00100000).length;
+  document.getElementById('totalBombs').textContent = boardData.filter(cell => (cell & 0b00001111) === 9).length;
+
+  const message = document.getElementById('message');
+  const won = isWon(byteArray);
+  message.classList.toggle('won', won);
   if (bombRevealed === 0b1) {
-    document.getElementById('message').innerHTML = "GAME OVER";
-    }
+    message.textContent = "GAME OVER";
+  } else if (won) {
+    message.textContent = "YOU WIN!";
+  }
 }
 
 async function handleLeftClick(squareIndex) {
-  if (currentGrid[0] === 0b1) {
+  if (currentGrid[0] === 0b1 || isWon(currentGrid)) {
     return;
   }
   if (OFFLINE) {
-    currentGrid = localReveal(currentGrid, squareIndex);
+    currentGrid = localReveal(makeFirstRevealSafe(currentGrid, squareIndex), squareIndex);
     mineSweeperLogic(currentGrid);
     return;
   }
@@ -188,7 +224,7 @@ async function handleLeftClick(squareIndex) {
 }
 
 async function handleRightClick(squareIndex) {
-  if (currentGrid[0] === 0b1) {
+  if (currentGrid[0] === 0b1 || isWon(currentGrid)) {
     return;
   }
   if (OFFLINE) {

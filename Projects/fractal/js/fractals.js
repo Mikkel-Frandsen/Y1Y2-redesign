@@ -94,9 +94,10 @@ function createColors(colors, depth) {
     };
 
     for (let i = 0; i < depth; i++) {
-        const r = Math.ceil(parseInt(color1.substring(0, 2), 16) * (1 - i / (depth - 1)) + parseInt(color2.substring(0, 2), 16) * (i / (depth - 1)));
-        const g = Math.ceil(parseInt(color1.substring(2, 4), 16) * (1 - i / (depth - 1)) + parseInt(color2.substring(2, 4), 16) * (i / (depth - 1)));
-        const b = Math.ceil(parseInt(color1.substring(4, 6), 16) * (1 - i / (depth - 1)) + parseInt(color2.substring(4, 6), 16) * (i / (depth - 1)));
+        const t = depth > 1 ? i / (depth - 1) : 0; // position in the gradient
+        const r = Math.ceil(parseInt(color1.substring(0, 2), 16) * (1 - t) + parseInt(color2.substring(0, 2), 16) * t);
+        const g = Math.ceil(parseInt(color1.substring(2, 4), 16) * (1 - t) + parseInt(color2.substring(2, 4), 16) * t);
+        const b = Math.ceil(parseInt(color1.substring(4, 6), 16) * (1 - t) + parseInt(color2.substring(4, 6), 16) * t);
         gradientColors.push('#' + hex(r) + hex(g) + hex(b));
     }
 

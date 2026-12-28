@@ -76,10 +76,10 @@
         constructor(width, height, numberOfParticles) {
             this.width = width;
             this.height = height;
-            this.cellSize = 20; // Cell size for flow field
+            this.cellSize = parseInt(document.getElementById('cellSize').value) || 20; // Cell size for flow field
             this.particles = Array.from({ length: numberOfParticles }, () => new Particle(this));
             this.debug = false; // Debug mode
-            this.noiseScale = 0.1;
+            this.noiseScale = parseFloat(document.getElementById('noiseInput').value) || 0.1;
             this.rows = 0;
             this.cols = 0;
             this.flowField = [];
