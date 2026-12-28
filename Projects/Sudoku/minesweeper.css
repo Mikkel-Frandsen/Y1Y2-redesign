@@ -59,52 +59,6 @@
   color: #6c757d;
 }
 
-
-
-/* Board title styling */
-h1 {
-  text-align: center;
-  font-family: 'Arial', sans-serif;
-  color: #343a40;
-  margin-bottom: 20px;
-}
-
-/* Button styling */
-button {
-  display: block;
-  margin: 20px auto;
-  padding: 10px 20px;
-  font-size: 16px;
-  font-weight: bold;
-  color: #fff;
-  background-color: #007bff;
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
-  transition: background-color 0.3s ease, transform 0.2s ease;
-}
-
-button:hover {
-  background-color: #0056b3;
-}
-
-button:active {
-  transform: scale(0.95);
-}
-
-/* Responsive design */
-@media (max-width: 600px) {
-  .cell {
-    width: 30px;
-    height: 30px;
-    font-size: 14px;
-  }
-
-  button {
-    padding: 8px 16px;
-    font-size: 14px;
-  }
-}
 .cell {
   width: 30px;
   height: 30px;
@@ -154,9 +108,14 @@ button:active {
       background-color: #fa2a1b;
 }
 
+/* Controls above the board */
+#gameControls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-bottom: 24px; }
+.flag-mode { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
+.flag-mode input { width: 20px; height: 20px; margin: 0; accent-color: var(--accent); }
+#message { font-weight: 700; color: #ff8a7a; }
 
-
-
-
-.
-
+/* Larger boards scroll sideways on narrow screens */
+#boardContainer { overflow-x: auto; padding-bottom: 12px; }
+#board { margin: 0; }
+.cell { flex: none; user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+.cell.blank, .cell.flagged { box-sizing: border-box; width: 30px; height: 30px; }

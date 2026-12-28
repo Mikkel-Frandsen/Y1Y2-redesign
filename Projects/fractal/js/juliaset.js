@@ -1,5 +1,5 @@
-import {animateLines, setupCanvas} from './fractalUtils.js';
-
+// Wrapped in a function so its names stay separate from the other fractal scripts
+(function() {
 const juliaCanvas = document.getElementById("juliaCanvas");
 const ctxJulia = juliaCanvas.getContext("2d");
 
@@ -104,4 +104,4 @@ function updateJuliaComplexNumber(re, im) {
     complex_number.real = re;
     complex_number.imaginary = im;
 }
-
+})();

@@ -1,68 +1,41 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Fractal Explorer</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body, html {
-            height: 100%;
-            width: 100%;
-            display: flex;
-            justify-content: center;
-
-            background-color: #85929e; /* Optional: Light background color */
-        }
-        body {
-            font-family: Inter, sans-serif;
-        }
-        .container {
-            text-align: center;
-            margin-top: 5%;
-        }
-        .header {
-            font-size: 2em;
-            margin-bottom: 20px;
-        }
-        .fractal-type {
-            margin: 20px 0;
-        }
-        .button {
-            display: inline-block;
-            padding: 10px 20px;
-            margin: 10px;
-            font-size: 1em;
-            text-decoration: none;
-            color: white;
-            background-color: #007BFF;
-            border-radius: 5px;
-        }
-        .button:hover {
-            background-color: #0056b3;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fractal explorer · Mikkel Frandsen</title>
+  <meta name="description" content="Draw branching fractals from your own settings, or explore the Mandelbrot and Julia sets.">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/project.css">
+  <link rel="stylesheet" href="fractal.css">
 </head>
 <body>
-    <a href="../../" style="position:fixed;top:12px;left:12px;z-index:9999;font:14px monospace;color:#fff;background:#1e1e1e;padding:4px 8px;border-radius:4px;text-decoration:none">&larr; Back to terminal</a>
-    <div class="container">
-        <div class="header">Welcome to the Fractal Explorer</div>
-        <div class="fractal-type">
-            <h2>Simple Fractals</h2>
-            <p>Create simple fractals using different settings</p>
-            <a href="simple_fractal.html" class="button">Explore Simple Fractals</a>
-        </div>
-        <div class="fractal-type">
-            <h2>Complex Fractals</h2>
-            <p>Dive into the complexity of fractals from the Mandelbrot and Julia set.</p>
-            <a href="complex_fractal.html" class="button">Explore Complex Fractals</a>
-        </div>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-head">
+    <div class="wrap">
+      <a href="../../index.html">&larr; Back to terminal</a>
     </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="page-title">
+      <h1>Fractal explorer</h1>
+    </div>
+    <div class="choices">
+      <a class="choice" href="simple_fractal.html">
+        <img src="../../assets/img/simple.webp" width="640" height="640" alt="">
+        <h2>Simple fractals</h2>
+        <p>Create simple fractals using different settings.</p>
+      </a>
+      <a class="choice" href="complex_fractal.html">
+        <img src="../../assets/img/mandelbrot.webp" width="640" height="640" alt="">
+        <h2>Complex fractals</h2>
+        <p>Dive into the complexity of fractals from the Mandelbrot and Julia sets.</p>
+      </a>
+    </div>
+  </main>
+
+
 </body>
 </html>

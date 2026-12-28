@@ -1,6 +1,5 @@
-
-import {setupCanvas, animateLines} from './fractalUtils.js';
-
+// Wrapped in a function so its names stay separate from the other fractal scripts
+(function() {
 const mandelbrotCanvas = document.getElementById("mandelbrotCanvas");
 const ctxMandelbrot = mandelbrotCanvas.getContext("2d");
 
@@ -30,3 +29,4 @@ document.getElementById('drawMandelbrot').addEventListener('click', () => {
     setupCanvas(mandelbrotCanvas, ctxMandelbrot, resolutionMandelbrot);
     plotMandelbrot(); // Re-render with default constant
 });
+})();

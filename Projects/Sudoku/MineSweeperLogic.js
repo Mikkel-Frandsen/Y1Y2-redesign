@@ -53,7 +53,7 @@ function localFlag(grid, square) {
 
 
 // Generate the board based on difficulty
-export async function generateBoard(difficulty) {
+async function generateBoard(difficulty) {
   const boardContainer = document.getElementById('board');
   boardContainer.innerText = "Loading board..."; // Feedback while loading
 
@@ -128,9 +128,14 @@ function mineSweeperLogic(byteArray) {
       } else {
         cellElement.classList.add('blank');
       }
-      cellElement.addEventListener('click', () =>
-          handleLeftClick(squareIndex, "Reveal")
-      );
+      cellElement.addEventListener('click', () => {
+        // Flag mode lets touch screens, which have no right-click, place flags
+        if (document.getElementById('flagMode').checked) {
+          handleRightClick(squareIndex);
+        } else {
+          handleLeftClick(squareIndex);
+        }
+      });
       cellElement.addEventListener('contextmenu', (event) => {
         event.preventDefault(); // Prevent default right-click menu
         handleRightClick(squareIndex);

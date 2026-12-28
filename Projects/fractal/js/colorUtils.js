@@ -1,4 +1,3 @@
-
 let colorScheme = {
     mandelbrot: document.getElementById("colorSchemeSelectMandel").value,
     julia: document.getElementById("colorSchemeSelectJulia").value,
@@ -39,7 +38,7 @@ function hexToRgb(hex) {
  * @param set_type
  * @returns {[number, number, number]}
  * */
-export function getColor(iterations, maxIterations, set_type) {
+function getColor(iterations, maxIterations, set_type) {
     const currentScheme = set_type === 'mandelbrot' ? colorScheme.mandelbrot : colorScheme.julia;
     const currentWarpColor = set_type === 'mandelbrot' ? colorScheme.mandelbrot_warp : colorScheme.julia_warp;
     switch (currentScheme) {
@@ -197,7 +196,7 @@ function warpColor(iterations, color, maxIterations) {
  * @param maxIterations
  * @returns {[number,number,number]}
  */
-export function lch(iterations, maxIterations){
+function lch(iterations, maxIterations){
     const s = iterations / maxIterations;
     const v = 1.0 - Math.pow(Math.cos(Math.PI * s), 2.0);
     const LCH = [
@@ -216,7 +215,7 @@ export function lch(iterations, maxIterations){
  * @param maxIterations
  * @returns {number[]}
  */
-export function wikiColor(iterations, maxIterations) {
+function wikiColor(iterations, maxIterations) {
     const t = iterations / maxIterations;
     const w = 8;
     const o = 0.5;

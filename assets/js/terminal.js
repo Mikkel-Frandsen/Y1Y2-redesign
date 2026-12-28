@@ -1,7 +1,9 @@
 const inputElement = document.getElementById('input');
 const terminalElement = document.getElementById('terminal');
 const outputContainer = document.getElementById('output-container');
-const initialMessage = document.getElementById('initial-message');
+const tttPad = document.getElementById('ttt-pad');
+const touchScreen = window.matchMedia('(pointer: coarse)');
+const MAIN_SITE = 'https://mikkel-frandsen.github.io/Portfolio/';
 
 
 let commandHistory = [];
@@ -22,12 +24,18 @@ function displayMessage(message) {
     scrollToBottom(); // Scroll to the bottom of the terminal
 }
 
+// A command name in the output that also runs when it is clicked or tapped
+function commandButton(command) {
+    return `<button type="button" class="cmd" data-command="${command}">${command}</button>`;
+}
+
 function displayWelcome() {
     return`
 Welcome to My Web Terminal
 ========================
 This is the terminal for Mikkel Frandsen's projects
-help      - Display the help message
+${commandButton('help')}      - Display the help message
+${commandButton('projects')}  - Displays a list of current projects
 `
 }
 
@@ -35,12 +43,12 @@ function displayHelp() {
     return `
 Help - Available Commands
 =========================
-help      - Display this help message
-greet     - Display a greeting message
-date      - Show current date and time
-projects  - Displays a list of current projects
-clear     - Clears the terminal output but keeps the welcome message
-exit      - Back to the main site
+${commandButton('help')}      - Display this help message
+${commandButton('greet')}     - Display a greeting message
+${commandButton('date')}      - Show current date and time
+${commandButton('projects')}  - Displays a list of current projects
+${commandButton('clear')}     - Clears the terminal output but keeps the welcome message
+${commandButton('exit')}      - Back to the main site
     `;
 }
 
@@ -69,7 +77,7 @@ ${date}
                 resolve('');
                 break;
             case 'exit':
-                window.location.href = '../';
+                window.location.href = MAIN_SITE;
                 resolve('');
                 break;
             case 'clear':
@@ -80,7 +88,6 @@ ${date}
                 if (projectsList.some(project => project.toLowerCase() === command.toLowerCase())) {
                     const matchedProject = projectsList.find(
                         project => project.toLowerCase() === command.toLowerCase());
-                    //Note that if run locally, this should be '/Portfolio/', however for GitHub Pages, it should be 'Portfolio/'
                     const name = matchedProject.toLowerCase();
                     window.location.href = `Projects/${projectPaths[name] || `${name}/${name}.html`}`;
                 } else {
@@ -108,29 +115,38 @@ function clearTerminal() {
 async function fetchProjects() {
     return `
 Here are my current projects:
-${projectsList.map(project => `    ${project}`).join('\n')}
+${projectsList.map(project => `    ${commandButton(project)}`).join('\n')}
+
+Type a name to open it, or select it here.
     `;
 }
 
+function runCommand(command) {
+    if (command.toLowerCase() !== 'clear') {
+        // Save command to history if it's not the "clear" command
+        commandHistory.push(command);
+        currentCommandIndex = commandHistory.length;
+    }
+
+    const pending = handleCommand(command);
+    updatePad();
+    pending.then((result) => {
+        if (result !== '') {
+            result = `> ${command}` + result
+            displayMessage(result)
+        }
+    });
+}
+
 inputElement.addEventListener('keydown', function(event) {
-    if (ttt && tttKey(event)) {
+    // Tab stays free so keyboard users can leave the terminal during a game
+    if (ttt && event.key !== 'Tab') {
+        tttKey(event);
+        updatePad();
         return;
     }
     if (event.key === 'Enter') {
-        const command = inputElement.value.trim();
-
-        if (command.toLowerCase() !== 'clear') {
-            // Save command to history if it's not the "clear" command
-            commandHistory.push(command);
-            currentCommandIndex = commandHistory.length;
-        }
-
-        handleCommand(command).then((result) => {
-            if (result !== '') {
-                result = `> ${command}` + result
-                displayMessage(result)
-            }
-        });
+        runCommand(inputElement.value.trim());
     } else if (event.key === 'ArrowUp') {
         if (currentCommandIndex > 0) {
             currentCommandIndex--;
@@ -147,9 +163,42 @@ inputElement.addEventListener('keydown', function(event) {
     }
 });
 
-terminalElement.addEventListener('click', function() {
-    inputElement.focus();
+// Tic-tac-toe buttons for touch screens, shown only while a game is running
+function updatePad() {
+    tttPad.hidden = !ttt;
+    scrollToBottom();
+}
+
+tttPad.addEventListener('click', function(event) {
+    const button = event.target.closest('button');
+    if (button && ttt) {
+        tttKey({ key: button.dataset.key, preventDefault() {} });
+        updatePad();
+    }
 });
 
-inputElement.focus();
+// Command names in the output
+outputContainer.addEventListener('click', function(event) {
+    const button = event.target.closest('.cmd');
+    if (button && !ttt) {
+        runCommand(button.dataset.command);
+    }
+});
+
+// Focusing the input on a touch screen opens the keyboard, so only do that when asked to
+function focusInput() {
+    if (!touchScreen.matches) {
+        inputElement.focus({ preventScroll: true });
+    }
+}
+
+terminalElement.addEventListener('click', function(event) {
+    if (ttt || event.target.closest('.cmd')) {
+        focusInput();
+    } else {
+        inputElement.focus();
+    }
+});
+
+focusInput();
 scrollToBottom(); // Ensure the container is scrolled to the bottom on load

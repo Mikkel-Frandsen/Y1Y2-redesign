@@ -1,26 +1,43 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Web Terminal</title>
-    <link rel="stylesheet" href="index_style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Y1–Y2 projects · Mikkel Frandsen</title>
+  <meta name="description" content="Fractals, flow fields and two small games Mikkel Frandsen built in the first two years of studying computer science.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/home.css">
 </head>
 <body>
-    <a href="https://mikkel-frandsen.github.io/Portfolio/" style="position:fixed;top:12px;left:12px;color:#fff;font-family:monospace;text-decoration:none">&larr; Back to main site</a>
-    <div id="terminal">
-        <div id="output-container">
-            <div id="initial-message">
-
-                <br>
-            </div>
-        </div>
-        <div id="input-container">
-            <span id="cursor">></span>
-            <label for="input"></label><input type="text" id="input" autocomplete="off" name="fake-name-field" autofocus>
-        </div>
+  <header class="site-head">
+    <div class="wrap">
+      <a href="https://mikkel-frandsen.github.io/Portfolio/">&larr; Main site</a>
+      <a href="https://github.com/Mikkel-Frandsen/Y1Y2-redesign">Source on GitHub</a>
     </div>
-    <script src="Projects/Terminal_Games/tictactoe.js"></script>
-    <script src="index_script.js"></script>
+  </header>
+
+  <main class="wrap">
+    <div id="terminal">
+      <h1>Mikkel Frandsen, Y1&ndash;Y2 projects</h1>
+      <div id="output-container" role="log" aria-label="Terminal output" tabindex="0"></div>
+      <div id="input-container">
+        <span id="cursor" aria-hidden="true">&gt;</span>
+        <input type="text" id="input" name="fake-name-field" aria-label="Terminal command" autocomplete="off" autocapitalize="none" spellcheck="false">
+      </div>
+    </div>
+    <div class="ttt-pad" id="ttt-pad" role="group" aria-label="Tic-tac-toe controls" hidden>
+      <button class="btn" type="button" data-key="ArrowLeft" aria-label="Left">&larr;</button>
+      <button class="btn" type="button" data-key="ArrowUp" aria-label="Up">&uarr;</button>
+      <button class="btn" type="button" data-key="ArrowDown" aria-label="Down">&darr;</button>
+      <button class="btn" type="button" data-key="ArrowRight" aria-label="Right">&rarr;</button>
+      <button class="btn btn-main place" type="button" data-key="Enter">Place</button>
+      <button class="btn" type="button" data-key="r">Restart</button>
+      <button class="btn" type="button" data-key="Escape">Quit</button>
+    </div>
+  </main>
+
+  <script src="Projects/Terminal_Games/tictactoe.js"></script>
+  <script src="assets/js/terminal.js"></script>
 </body>
 </html>
