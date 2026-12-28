@@ -128,9 +128,14 @@ function mineSweeperLogic(byteArray) {
       } else {
         cellElement.classList.add('blank');
       }
-      cellElement.addEventListener('click', () =>
-          handleLeftClick(squareIndex, "Reveal")
-      );
+      cellElement.addEventListener('click', () => {
+        // Flag mode lets touch screens, which have no right-click, place flags
+        if (document.getElementById('flagMode').checked) {
+          handleRightClick(squareIndex);
+        } else {
+          handleLeftClick(squareIndex);
+        }
+      });
       cellElement.addEventListener('contextmenu', (event) => {
         event.preventDefault(); // Prevent default right-click menu
         handleRightClick(squareIndex);

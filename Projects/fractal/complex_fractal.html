@@ -1,162 +1,120 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fractal Viewer</title>
-    <link rel="stylesheet" href="css/button.css">
-    <link rel="stylesheet" href="css/canvas.css">
-    <link rel="stylesheet" href="css/controls.css">
-    <link rel="stylesheet" href="css/input.css">
-    <link rel="stylesheet" href="css/description.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Complex fractals · Mikkel Frandsen</title>
+  <meta name="description" content="Draw the Mandelbrot set, then pick a point in it to see the matching Julia set.">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/project.css">
+  <link rel="stylesheet" href="fractal.css">
 </head>
 <body>
-    <a href="fractal.html" style="position:fixed;top:12px;left:12px;z-index:9999;font:14px monospace;color:#fff;background:#1e1e1e;padding:4px 8px;border-radius:4px;text-decoration:none">&larr; Back to Fractal Explorer</a>
-<div class="header">
-    <h2>Complex Fractal Generator</h2>
-</div>
-    <div id="canvas-parent">
-        <div class="main-container">
-            <div class="description-container">
-                <h2>Description</h2>
-                <br>
-                <p>Welcome to the Fractal Viewer! This program allows you to explore and visualize complex fractal
-                    patterns, including the Mandelbrot (left) and Julia sets (right). Use the controls to customize the resolution and
-                    color scheme for each fractal, and then press "Draw" to generate the fractal on the canvas.</p>
-            <br>
-                    <p>In fractal exploration, the Mandelbrot set serves as a map of the Julia sets. By clicking on a
-                        point within the Mandelbrot set, you select a Julia set. Points within the Mandelbrot set
-                        generate connected Julia sets, while points outside produce disconnected, dust-like patterns.
-                    </p>
-                    <p><strong>Resolution:</strong> Select the desired resolution (in pixels) for the fractal. Higher resolutions provide more detail but may take longer to render.</p>
-                    <br>
-                    <p><strong>Color Scheme:</strong> Select a color scheme for the fractal visualization. The available options include:</p>
-                    <ul>
-                        <li><strong>Warp:</strong> Allows you to choose a single color for the fractal. Click the box next to the warp option to select your desired color.</li>
-                        <li><strong>LCH:</strong> Utilizes the LCH (Lightness, Chroma, Hue) color space, which is designed to model human perception of color, making it ideal for UI design and color palettes.</li>
-                        <li><strong>Red/Black:</strong> Displays the fractal with a red background and black for the in-set regions.</li>
-                    </ul>
-
-                <br>
-
-                <p>Experiment with different settings to discover beautiful and intricate fractal patterns. Enjoy exploring!</p>
-            </div>
-            <div class="link">
-            <a href="simple_fractal.html" class="button">Explore Simple Fractals</a></div>
-            </div>
-        <div class="canvas_mandel">
-            <div class="canvas-wrapper">
-                <div class="canvas-container" id="mandelbrot_container_id">
-                    <canvas id="mandelbrotCanvas"></canvas>
-                </div>
-            </div>
-            <div type="controls">
-                <button class="button-59" role="button" id="drawMandelbrot">Draw</button>
-                <div class="input_class">
-                    <label for="mResolutionSelect">Pixels:</label>
-                    <select id="mResolutionSelect">
-                        <option value="256" selected>256</option>
-                        <option value="512">512</option>
-                        <option value="1024">1024</option>
-                        <option value="2048">2048</option>
-                        <option value="4096">4096</option>
-                        <option value="8192">8192</option>
-                    </select>
-                </div>
-                <div class="input_class">
-                    <label for="colorSchemeSelectMandel">Scheme:</label>
-                    <select id="colorSchemeSelectMandel">
-                        <option value="warp" selected>warp</option>
-                        <option value="random">LCH</option>
-                        <option value="wiki">wiki</option>
-                        <option value="red_black">Red/Black</option>
-                    </select>
-                </div>
-                    <label for="c1" id="warpColorLabelMandel" class="InputLabel" style="display: none;"></label>
-                    <input type="color" id="c1" name="c1" value="#FF0000" style="display: none;">
-                </div>
-        </div>
-
-        <div class="canvas_julia">
-
-            <div class="canvas-wrapper">
-                <div class="canvas-container" id="julia_container_id">
-                    <canvas id="juliaCanvas"></canvas>
-                </div>
-
-            </div>
-            <div type="controls">
-                <button class="button-59" role="button" id="drawJulia">Draw</button>
-                <div class="input_class">
-                    <label for="juliaResolutionSelect">Pixels:</label>
-                    <select id="juliaResolutionSelect">
-                        <option value="256" selected>256</option>
-                        <option value="512">512</option>
-                        <option value="1024">1024</option>
-                        <option value="2048">2048</option>
-                        <option value="4096">4096</option>
-                        <option value="8192">8192</option>
-                    </select>
-                </div>
-                <div class="input_class">
-                    <label for="colorSchemeSelectJulia">Scheme:</label>
-                    <select id="colorSchemeSelectJulia">
-                        <option value="warp" selected>warp</option>
-                        <option value="random">LCH</option>
-                        <option value="wiki">wiki</option>
-                        <option value="red_black">Red/Black</option>
-                    </select>
-                </div>
-                <label for="c2" id="warpColorLabelJulia" class="InputLabel" style="display: none;"></label>
-                <input type="color" id="c2" name="c2" value="#FF0000" style="display: none;">
-            </div>
-            <div class="complex-number-display" id="juliaComplexNumber">
-                    <p>Current Complex Number: (-0.8, 0.156)</p>
-                </div>
-        </div>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-head">
+    <div class="wrap">
+      <a href="fractal.html">&larr; Fractal explorer</a>
     </div>
+  </header>
 
-    <script type="module" src="js/fractalUtils.js"></script>
-    <script type="module" src="js/mandelbrot_efficient.js"></script>
-    <script type="module" src="js/juliaset.js"></script>
+  <main id="main" class="wrap">
+    <div class="page-title">
+      <h1>Complex fractals</h1>
+      <p>Click a point in the Mandelbrot set, then press Draw under the Julia set. See also <a href="simple_fractal.html">simple fractals</a>.</p>
+    </div>
+    <div class="pair">
+      <section class="canvas_mandel">
+        <h2>Mandelbrot set</h2>
+        <div class="canvas-container" id="mandelbrot_container_id">
+          <canvas id="mandelbrotCanvas" role="img" aria-label="Mandelbrot set"></canvas>
+        </div>
+        <div class="field">
+          <label for="mResolutionSelect">Pixels</label>
+          <select id="mResolutionSelect">
+            <option value="256" selected>256</option>
+            <option value="512">512</option>
+            <option value="1024">1024</option>
+            <option value="2048">2048</option>
+            <option value="4096">4096</option>
+            <option value="8192">8192</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="colorSchemeSelectMandel">Scheme</label>
+          <span class="swatches">
+            <label for="c1" id="warpColorLabelMandel" class="visually-hidden">Warp color</label>
+            <input type="color" id="c1" name="c1" value="#FF0000">
+            <select id="colorSchemeSelectMandel">
+              <option value="warp" selected>warp</option>
+              <option value="random">LCH</option>
+              <option value="wiki">wiki</option>
+              <option value="red_black">Red/Black</option>
+            </select>
+          </span>
+        </div>
+        <button class="btn btn-main" type="button" id="drawMandelbrot">Draw</button>
+      </section>
+      <section class="canvas_julia">
+        <h2>Julia set</h2>
+        <div class="canvas-container" id="julia_container_id">
+          <canvas id="juliaCanvas" role="img" aria-label="Julia set"></canvas>
+        </div>
+        <div class="field">
+          <label for="juliaResolutionSelect">Pixels</label>
+          <select id="juliaResolutionSelect">
+            <option value="256" selected>256</option>
+            <option value="512">512</option>
+            <option value="1024">1024</option>
+            <option value="2048">2048</option>
+            <option value="4096">4096</option>
+            <option value="8192">8192</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="colorSchemeSelectJulia">Scheme</label>
+          <span class="swatches">
+            <label for="c2" id="warpColorLabelJulia" class="visually-hidden">Warp color</label>
+            <input type="color" id="c2" name="c2" value="#FF0000">
+            <select id="colorSchemeSelectJulia">
+              <option value="warp" selected>warp</option>
+              <option value="random">LCH</option>
+              <option value="wiki">wiki</option>
+              <option value="red_black">Red/Black</option>
+            </select>
+          </span>
+        </div>
+        <button class="btn btn-main" type="button" id="drawJulia">Draw</button>
+      </section>
+    </div>
+    <div class="complex-number-display" id="juliaComplexNumber" role="status">
+      <p>Current Complex Number: (-0.8, 0.156)</p>
+    </div>
+    <section class="about">
+      <h2>Description</h2>
+      <p>Welcome to the Fractal Viewer! This program allows you to explore and visualize complex fractal patterns, including the Mandelbrot and Julia sets. Use the controls to customize the resolution and color scheme for each fractal, and then press "Draw" to generate the fractal on the canvas.</p>
+      <p>In fractal exploration, the Mandelbrot set serves as a map of the Julia sets. By clicking on a point within the Mandelbrot set, you select a Julia set. Points within the Mandelbrot set generate connected Julia sets, while points outside produce disconnected, dust-like patterns.</p>
+      <p><strong>Resolution:</strong> Select the desired resolution (in pixels) for the fractal. Higher resolutions provide more detail but may take longer to render.</p>
+      <p><strong>Color scheme:</strong> Select a color scheme for the fractal visualization. The available options include:</p>
+      <ul>
+        <li><strong>Warp:</strong> Allows you to choose a single color for the fractal. Click the box next to the warp option to select your desired color.</li>
+        <li><strong>LCH:</strong> Utilizes the LCH (Lightness, Chroma, Hue) color space, which is designed to model human perception of color, making it ideal for UI design and color palettes.</li>
+        <li><strong>Red/Black:</strong> Displays the fractal with a red background and black for the in-set regions.</li>
+      </ul>
+      <p>Experiment with different settings to discover beautiful and intricate fractal patterns. Enjoy exploring!</p>
+    </section>
+  </main>
 
+  <script type="module" src="js/mandelbrot_efficient.js"></script>
+  <script type="module" src="js/juliaset.js"></script>
+  <script>
+    // The colour picker only applies to the "warp" scheme
+    for (const [select, input] of [['colorSchemeSelectMandel', 'c1'], ['colorSchemeSelectJulia', 'c2']]) {
+      const scheme = document.getElementById(select);
+      const toggle = () => { document.getElementById(input).hidden = scheme.value !== 'warp'; };
+      scheme.addEventListener('change', toggle);
+      toggle();
+    }
+  </script>
 </body>
-<script>
-    const colorSchemeSelectMandel = document.getElementById("colorSchemeSelectMandel");
-    const warpColorLabelMandel = document.getElementById("warpColorLabelMandel");
-    const warpColorInputMandel = document.getElementById("c1");
-
-    const colorSchemeSelectJulia = document.getElementById("colorSchemeSelectJulia");
-    const warpColorLabelJulia = document.getElementById("warpColorLabelJulia");
-    const warpColorInputJulia = document.getElementById("c2");
-    // Function to toggle color input visibility based on selected scheme
-    function toggleWarpColorInputMandel() {
-        if (colorSchemeSelectMandel.value === "warp") {
-            warpColorLabelMandel.style.display = "inline";
-            warpColorInputMandel.style.display = "inline";
-        } else {
-            warpColorLabelMandel.style.display = "none";
-            warpColorInputMandel.style.display = "none";
-        }
-    }
-    function toggleWarpColorInputJulia() {
-         if (colorSchemeSelectJulia.value === "warp") {
-            warpColorLabelJulia.style.display = "inline";
-            warpColorInputJulia.style.display = "inline";
-        } else {
-            warpColorLabelJulia.style.display = "none";
-            warpColorInputJulia.style.display = "none";
-        }
-    }
-
-
-
-    // Initial check in case "warp" is preselected
-    toggleWarpColorInputMandel();
-    toggleWarpColorInputJulia();
-    // Event listener to trigger toggle function on dropdown change
-    colorSchemeSelectMandel.addEventListener("change", toggleWarpColorInputMandel);
-    colorSchemeSelectJulia.addEventListener("change", toggleWarpColorInputJulia);
-
-</script>
 </html>

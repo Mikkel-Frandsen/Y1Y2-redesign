@@ -1,5 +1,6 @@
 // Tic-tac-toe for the web terminal, ported from draw.py in this folder.
-// Loaded by index.html; index_script.js calls startTicTacToe() and forwards keys to tttKey().
+// Loaded by index.html; assets/js/terminal.js calls startTicTacToe() and forwards keys to tttKey().
+// The board is styled in assets/css/home.css.
 // Arrow keys move, Enter places a mark, R restarts, Esc quits.
 let ttt = null;
 
@@ -82,10 +83,3 @@ function tttKey(e) {
     }
     return true;
 }
-
-// Styles for the board, kept here so index_style.css stays untouched.
-document.head.insertAdjacentHTML('beforeend', `<style>
-.ttt { margin: 8px 0; font-family: inherit; line-height: 1.15; }
-.ttt-cur { color: #2ecc71; animation: blink 1s step-start infinite; }
-.ttt-win { color: #2ecc71; font-weight: bold; }
-</style>`);

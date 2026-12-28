@@ -1,7 +1,9 @@
 const inputElement = document.getElementById('input');
 const terminalElement = document.getElementById('terminal');
 const outputContainer = document.getElementById('output-container');
-const initialMessage = document.getElementById('initial-message');
+const tttPad = document.getElementById('ttt-pad');
+const touchScreen = window.matchMedia('(pointer: coarse)');
+const MAIN_SITE = 'https://mikkel-frandsen.github.io/Portfolio/';
 
 
 let commandHistory = [];
@@ -69,7 +71,7 @@ ${date}
                 resolve('');
                 break;
             case 'exit':
-                window.location.href = '../';
+                window.location.href = MAIN_SITE;
                 resolve('');
                 break;
             case 'clear':
@@ -80,7 +82,6 @@ ${date}
                 if (projectsList.some(project => project.toLowerCase() === command.toLowerCase())) {
                     const matchedProject = projectsList.find(
                         project => project.toLowerCase() === command.toLowerCase());
-                    //Note that if run locally, this should be '/Portfolio/', however for GitHub Pages, it should be 'Portfolio/'
                     const name = matchedProject.toLowerCase();
                     window.location.href = `Projects/${projectPaths[name] || `${name}/${name}.html`}`;
                 } else {
@@ -113,7 +114,10 @@ ${projectsList.map(project => `    ${project}`).join('\n')}
 }
 
 inputElement.addEventListener('keydown', function(event) {
-    if (ttt && tttKey(event)) {
+    // Tab stays free so keyboard users can leave the terminal during a game
+    if (ttt && event.key !== 'Tab') {
+        tttKey(event);
+        updatePad();
         return;
     }
     if (event.key === 'Enter') {
@@ -125,7 +129,9 @@ inputElement.addEventListener('keydown', function(event) {
             currentCommandIndex = commandHistory.length;
         }
 
-        handleCommand(command).then((result) => {
+        const pending = handleCommand(command);
+        updatePad();
+        pending.then((result) => {
             if (result !== '') {
                 result = `> ${command}` + result
                 displayMessage(result)
@@ -147,9 +153,44 @@ inputElement.addEventListener('keydown', function(event) {
     }
 });
 
-terminalElement.addEventListener('click', function() {
-    inputElement.focus();
+// Tic-tac-toe buttons for touch screens, shown only while a game is running
+function updatePad() {
+    tttPad.hidden = !ttt;
+}
+
+tttPad.addEventListener('click', function(event) {
+    const button = event.target.closest('button');
+    if (button && ttt) {
+        tttKey({ key: button.dataset.key, preventDefault() {} });
+        updatePad();
+    }
 });
 
-inputElement.focus();
+// The tic-tac-toe card starts a game in the terminal
+document.querySelectorAll('[data-play="tictactoe"]').forEach(link => {
+    link.addEventListener('click', function() {
+        if (!ttt) {
+            startTicTacToe();
+            updatePad();
+        }
+        focusInput();
+    });
+});
+
+// Focusing the input on a touch screen opens the keyboard, so only do that when asked to
+function focusInput() {
+    if (!touchScreen.matches) {
+        inputElement.focus({ preventScroll: true });
+    }
+}
+
+terminalElement.addEventListener('click', function() {
+    if (ttt) {
+        focusInput();
+    } else {
+        inputElement.focus();
+    }
+});
+
+focusInput();
 scrollToBottom(); // Ensure the container is scrolled to the bottom on load

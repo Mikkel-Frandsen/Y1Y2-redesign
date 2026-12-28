@@ -2,43 +2,52 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MineSweeper - Select Difficulty</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Minesweeper · Mikkel Frandsen</title>
+  <meta name="description" content="Minesweeper in the browser with three difficulty levels.">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/project.css">
   <link rel="stylesheet" href="minesweeper.css">
 </head>
 <body>
-  <a href="../../" style="position:fixed;top:12px;left:12px;font-family:monospace;color:#343a40">&larr; Back to terminal</a>
-  <h1>MineSweeper Game</h1>
-  <div id="gameControls">
-    <div id="stats">
-      <div id="flagDisplay">
-        <p><strong>Flags: <span id="flagCount">0</span> / <span id="totalBombs">0</span></strong></p>
-      </div>
-      <div id="messages">
-        <p id="message"></p>
-      </div>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-head">
+    <div class="wrap">
+      <a href="../../">&larr; All projects</a>
     </div>
-    <label for="difficulty">Select Difficulty:</label>
-    <select id="difficulty">
-      <option value="1" selected>Easy</option>
-      <option value="2">Medium</option>
-      <option value="3">Hard</option>
-    </select>
-    <button id="generateBoard">Generate Board</button>
-  </div>
-  <div id="boardContainer">
-    <div id="board"></div>
-  </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="page-title">
+      <h1>Minesweeper</h1>
+      <p>Click a square to reveal it and right-click to flag it. On a touch screen, turn on flag mode and tap.</p>
+    </div>
+    <div id="gameControls">
+      <div class="field">
+        <label for="difficulty">Difficulty</label>
+        <select id="difficulty">
+          <option value="1" selected>Easy</option>
+          <option value="2">Medium</option>
+          <option value="3">Hard</option>
+        </select>
+      </div>
+      <button class="btn btn-main" id="generateBoard" type="button">Generate board</button>
+      <label class="flag-mode"><input type="checkbox" id="flagMode"> Flag mode</label>
+      <p id="flagDisplay">Flags: <span id="flagCount">0</span> / <span id="totalBombs">0</span></p>
+      <p id="message" role="status"></p>
+    </div>
+    <div id="boardContainer">
+      <div id="board"></div>
+    </div>
+  </main>
 
   <script type="module">
     import { generateBoard } from './MineSweeperLogic.js';
 
-    document.getElementById('generateBoard').addEventListener('click', () => {
-      const difficulty = document.getElementById('difficulty').value;
-      generateBoard(difficulty);
-    });
-    const difficulty = document.getElementById('difficulty').value;
-    generateBoard(difficulty);
+    const difficulty = document.getElementById('difficulty');
+    document.getElementById('generateBoard').addEventListener('click', () => generateBoard(difficulty.value));
+    generateBoard(difficulty.value);
   </script>
 </body>
 </html>

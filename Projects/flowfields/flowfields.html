@@ -1,118 +1,81 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Moving Flow Field</title>
-    <link rel="stylesheet" href="css/button.css" />
-    <link rel="stylesheet" href="css/canvas.css" />
-    <link rel="stylesheet" href="css/input.css" />
-    <link rel="stylesheet" href="css/controls.css" />
-    <link rel="stylesheet" href="css/description.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flow field · Mikkel Frandsen</title>
+  <meta name="description" content="Particles moving through a field of simplex noise, with adjustable noise, speed and cell size.">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/project.css">
+  <link rel="stylesheet" href="flowfields.css">
 </head>
 <body>
-    <a href="../../" style="position:fixed;top:12px;left:12px;z-index:9999;font:14px monospace;color:#fff;background:#1e1e1e;padding:4px 8px;border-radius:4px;text-decoration:none">&larr; Back to terminal</a>
-<div class="header">
-    <h2>Welcome to the Fractal Explorer</h2>
-</div>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-head">
+    <div class="wrap">
+      <a href="../../">&larr; All projects</a>
+    </div>
+  </header>
 
-   <div id="canvas-parent">
-       <div class="container">
-            <div class="description-container">
-                <h2>Description</h2>
-                <br>
-                <p>
-                    This visualization divides the canvas into a grid of sections. Each section receives a unique random value
-                    which directs the movement of particles passing through it. The extent of randomness or variation between
-                    each section is controlled by an input value termed as 'noise'.
-                </p>
-                <br>
-                <p>
-                    A higher noise value results in greater
-                    randomness, making each section distinct from the adjacent ones. The particles navigate based on these
-                    random section values, creating dynamic and unpredictable movement patterns.
-                </p>
-                <br>
-                <p>
-                    The "underlying flow field" displays the vectors (the lines) that determines how the particles direction are affected.
-                </p>
-                <pr>
-                The "flow field" displays the patterns that emerge when the particles movement is traced.
-                </pr>
-            </div>
+  <main id="main" class="wrap">
+    <div class="page-title">
+      <h1>Flow field</h1>
+      <p>Particles steered by a grid of random directions that shifts over time.</p>
+    </div>
+    <div class="workspace">
+      <div class="canvas-container" id="canvas_container_id">
+        <canvas id="myCanvas" role="img" aria-label="Animated flow field"></canvas>
+      </div>
+      <div class="controls">
+        <div class="button-row">
+          <button class="btn" type="button" onclick="loadScript('js/flowfield.js')">Flow field</button>
+          <button class="btn" type="button" onclick="loadScript('js/simple_flowfield.js')">Underlying flow field</button>
         </div>
-
-
-        <div class="canvas-container" id="canvas_container_id">
-
-            <canvas id="myCanvas" ></canvas>
+        <div class="field">
+          <label for="noiseInput">Noise level</label>
+          <input type="number" min="0" max="100" id="noiseInput" name="noiseInput" value="1">
         </div>
-
-        <div class="controls">
-                <button class="button-59" role="button" onclick="loadScript('js/simple_flowfield.js')">Underlying Flow Field</button>
-                <button class="button-59" role="button" onclick="loadScript('js/flowfield.js')">Flow Field</button>
-            <br>
-            <div class="input_class">
-                <label class="InputLabel" for="noiseInput">Noise Level</label>
-                <input class="input_59" type="number" id="noiseInput" value="1" min="0" max="100">
-            </div>
-            <br>
-            <div class="input_class">
-                <label class="InputLabel" for="numParticles">Number of Particles</label>
-                <input class="input_59" type="number" id="numParticles" value="1000" min="1">
-            </div>
-            <br>
-             <div class="input_class">
-                <label class="InputLabel" for="speedInput">Speed Modifier</label>
-                <input class="input_59" type="number" id="speedInput" value="1" min="1">
-            </div>
-            <br>
-            <div class="input_class">
-                <label class="InputLabel" for="cellSize" >Cell Size</label>
-                <input class="input_59" type="number" id="cellSize" value="50" min="40" max="500">
-            </div>
+        <div class="field">
+          <label for="numParticles">Number of particles</label>
+          <input type="number" min="1" id="numParticles" name="numParticles" value="1000">
         </div>
+        <div class="field">
+          <label for="speedInput">Speed modifier</label>
+          <input type="number" min="1" id="speedInput" name="speedInput" value="1">
+        </div>
+        <div class="field">
+          <label for="cellSize">Cell size</label>
+          <input type="number" min="40" max="500" id="cellSize" name="cellSize" value="50">
+        </div>
+      </div>
+    </div>
+    <section class="about">
+      <h2>Description</h2>
+      <p>This visualization divides the canvas into a grid of sections. Each section receives a unique random value which directs the movement of particles passing through it. The extent of randomness or variation between each section is controlled by an input value termed as 'noise'.</p>
+      <p>A higher noise value results in greater randomness, making each section distinct from the adjacent ones. The particles navigate based on these random section values, creating dynamic and unpredictable movement patterns.</p>
+      <p>The "underlying flow field" displays the vectors (the lines) that determine how the particles' direction is affected. The "flow field" displays the patterns that emerge when the particles' movement is traced.</p>
+    </section>
+  </main>
 
-   </div>
-
-
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/simplex-noise/2.4.0/simplex-noise.min.js"></script>
-    <script> // Function to dynamically load a JavaScript file
-        function loadScript(scriptName) {
-
-            const existingScript = document.getElementById('flowfield-script');
-            console.log(existingScript);
-            // If there's already a script, remove it
-            if (existingScript) {
-                const currentScriptName = existingScript.src.split('/').pop(); // Extract the filename
-
-                if (scriptName === currentScriptName) {
-                    console.log("Same script");
-                    return;
-                }
-                if (window.cleanupFlowfields) {
-                    window.cleanupFlowfields();
-                }
-                existingScript.remove();
-
-            }
-            // Create a new script element
-            const script = document.createElement('script');
-            script.src = scriptName;
-            script.id = 'flowfield-script';
-            document.body.appendChild(script);
-
-
-
-
-
+  <script src="js/vendor/simplex-noise.js"></script>
+  <script>
+    // Swap between the two visualisations by replacing the running script
+    function loadScript(scriptName) {
+      const existingScript = document.getElementById('flowfield-script');
+      if (existingScript) {
+        if (window.cleanupFlowfields) {
+          window.cleanupFlowfields();
         }
+        existingScript.remove();
+      }
+      const script = document.createElement('script');
+      script.src = scriptName;
+      script.id = 'flowfield-script';
+      document.body.appendChild(script);
+    }
 
-    // Run on window load
-    window.onload = () => {
-        loadScript('js/flowfield.js');
-    };
-
-    </script>
+    window.onload = () => loadScript('js/flowfield.js');
+  </script>
 </body>
 </html>

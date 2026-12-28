@@ -1,4 +1,25 @@
-# Portfolio
+# Y1/Y2 portfolio
 
-This is the portfolio, which contains the projects build by Mikkel Frandsen. 
-Each project will contain further instructions on how to build and run the different projects. 
+Projects Mikkel Frandsen built in the first two years of studying computer science. Plain HTML, CSS and JavaScript with no build step.
+
+| Path | What it is |
+| --- | --- |
+| `index.html` | Front page: project list and web terminal |
+| `assets/` | Shared styles, the terminal script and images |
+| `Projects/flowfields/` | Flow field |
+| `Projects/fractal/` | Simple and complex fractals |
+| `Projects/Terminal_Games/` | Tic-tac-toe: `tictactoe.js` runs in the terminal, `draw.py` is the Python original |
+| `Projects/Sudoku/` | Minesweeper, plus its original Java backend in `src/` (not needed to play) |
+
+## Run it locally
+
+The site is served under `/Y1Y2-redesign/`, so start the server from the folder that contains the repository:
+
+```sh
+cd ..
+python3 -m http.server 8000
+```
+
+Then open <http://localhost:8000/Y1Y2-redesign/>.
+
+simplex-noise 2.4.0 (MIT) is included in `Projects/flowfields/js/vendor/`, so there is nothing to install.
