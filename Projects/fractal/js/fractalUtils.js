@@ -1,7 +1,4 @@
-import {
-    getColor
-} from './colorUtils.js';
-
+// Uses getColor() from colorUtils.js, which has to be loaded first
 const baseMaxIterations = 2000; // Base maximum iterations, can adjust for starting detail level
 const thresholdSquared = 10;
 
@@ -11,7 +8,7 @@ const thresholdSquared = 10;
  * @param ctx
  * @param resolution
  */
-export function setupCanvas(canvas, ctx, resolution) {
+function setupCanvas(canvas, ctx, resolution) {
     canvas.width = resolution;
     canvas.height = resolution;
 
@@ -41,7 +38,7 @@ function calculateMaxIterations(zoom) {
  * @param maxIterations
  * @returns {[number,number,number]}
  */
-export function checkComplexNumber(z_real, z_im, c_real, c_im, set_type, maxIterations) {
+function checkComplexNumber(z_real, z_im, c_real, c_im, set_type, maxIterations) {
     for (let i = 0; i < maxIterations; i++) {
         const z_real2 = z_real * z_real;
         const z_im2 = z_im * z_im;
@@ -158,7 +155,7 @@ function drawLineGeneric(y, resolution, ctx, zoom, xOffset, yOffset, set_type, c
  * @param c_real
  * @param c_im
  */
-export function animateLines(resolution, ctx, zoom, xOffset, yOffset, set_type, c_real, c_im) {
+function animateLines(resolution, ctx, zoom, xOffset, yOffset, set_type, c_real, c_im) {
     function animateLine(y, n_lines) {
         if (y <= Math.floor(n_lines)) {
             drawLineGeneric(y, resolution, ctx, zoom, xOffset, yOffset, set_type, c_real, c_im);

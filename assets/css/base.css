@@ -1,4 +1,4 @@
-/* Shared by every page: colours, type, header, footer, links and buttons.
+/* Shared by every page: colours, type, header, links and buttons.
    The palette matches the main portfolio site. */
 :root {
   --bg: #141414;
@@ -54,17 +54,7 @@ a:hover { color: var(--text); }
   color: var(--muted);
   text-decoration: none;
 }
-.site-head a:hover, .site-head a[aria-current] { color: var(--text); }
-.site-head nav { display: flex; gap: 24px; }
-
-.site-foot {
-  margin-top: 72px;
-  border-top: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 15px;
-}
-.site-foot .wrap { display: flex; flex-wrap: wrap; gap: 0 24px; padding-top: 12px; padding-bottom: 12px; }
-.site-foot a { display: inline-block; padding: 10px 0; }
+.site-head a:hover { color: var(--text); }
 
 .btn {
   min-height: 44px;

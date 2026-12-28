@@ -53,7 +53,7 @@ function localFlag(grid, square) {
 
 
 // Generate the board based on difficulty
-export async function generateBoard(difficulty) {
+async function generateBoard(difficulty) {
   const boardContainer = document.getElementById('board');
   boardContainer.innerText = "Loading board..."; // Feedback while loading
 

@@ -14,7 +14,7 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-head">
     <div class="wrap">
-      <a href="../../">&larr; All projects</a>
+      <a href="../../index.html">&larr; Back to terminal</a>
     </div>
   </header>
 
@@ -42,12 +42,11 @@
     </div>
   </main>
 
-  <script type="module">
-    import { generateBoard } from './MineSweeperLogic.js';
-
-    const difficulty = document.getElementById('difficulty');
-    document.getElementById('generateBoard').addEventListener('click', () => generateBoard(difficulty.value));
-    generateBoard(difficulty.value);
+  <script src="MineSweeperLogic.js"></script>
+  <script>
+    const difficultySelect = document.getElementById('difficulty');
+    document.getElementById('generateBoard').addEventListener('click', () => generateBoard(difficultySelect.value));
+    generateBoard(difficultySelect.value);
   </script>
 </body>
 </html>

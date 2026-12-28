@@ -10,78 +10,32 @@
   <link rel="stylesheet" href="assets/css/home.css">
 </head>
 <body>
-  <a class="skip" href="#projects">Skip to projects</a>
   <header class="site-head">
     <div class="wrap">
       <a href="https://mikkel-frandsen.github.io/Portfolio/">&larr; Main site</a>
-      <nav aria-label="On this page">
-        <a href="#terminal">Terminal</a>
-        <a href="#projects">Projects</a>
-      </nav>
+      <a href="https://github.com/Mikkel-Frandsen/Y1Y2-redesign">Source on GitHub</a>
     </div>
   </header>
 
-  <main>
-    <div class="wrap intro">
-      <div>
-        <h1>The projects I started with</h1>
-        <p class="lede">I'm Mikkel Frandsen, and these are from my first two years of computer science: fractals, flow fields and two small games. Pick one below, or type its name in the terminal.</p>
-      </div>
-
-      <div class="terminal-wrap">
-        <div id="terminal">
-          <div id="output-container" role="log" aria-label="Terminal output" tabindex="0"></div>
-          <div id="input-container">
-            <span id="cursor" aria-hidden="true">&gt;</span>
-            <input type="text" id="input" name="fake-name-field" aria-label="Terminal command" autocomplete="off" autocapitalize="none" spellcheck="false">
-          </div>
-        </div>
-        <div class="ttt-pad" id="ttt-pad" role="group" aria-label="Tic-tac-toe controls" hidden>
-          <button class="btn" type="button" data-key="ArrowLeft" aria-label="Left">&larr;</button>
-          <button class="btn" type="button" data-key="ArrowUp" aria-label="Up">&uarr;</button>
-          <button class="btn" type="button" data-key="ArrowDown" aria-label="Down">&darr;</button>
-          <button class="btn" type="button" data-key="ArrowRight" aria-label="Right">&rarr;</button>
-          <button class="btn btn-main place" type="button" data-key="Enter">Place</button>
-          <button class="btn" type="button" data-key="r">Restart</button>
-          <button class="btn" type="button" data-key="Escape">Quit</button>
-        </div>
+  <main class="wrap">
+    <div id="terminal">
+      <h1>Mikkel Frandsen, Y1&ndash;Y2 projects</h1>
+      <div id="output-container" role="log" aria-label="Terminal output" tabindex="0"></div>
+      <div id="input-container">
+        <span id="cursor" aria-hidden="true">&gt;</span>
+        <input type="text" id="input" name="fake-name-field" aria-label="Terminal command" autocomplete="off" autocapitalize="none" spellcheck="false">
       </div>
     </div>
-
-    <section class="wrap projects" id="projects" aria-labelledby="projects-title">
-      <h2 id="projects-title">Projects</h2>
-      <ul class="project-list">
-        <li class="project">
-          <a class="shot" href="Projects/flowfields/flowfields.html" tabindex="-1" aria-hidden="true"><img src="assets/img/flowfield.webp" width="800" height="500" alt=""></a>
-          <h3><a href="Projects/flowfields/flowfields.html">Flow field</a></h3>
-          <p>Particles tracing a field of noise, with controls for noise, speed and cell size.</p>
-        </li>
-        <li class="project">
-          <a class="shot" href="Projects/fractal/fractal.html" tabindex="-1" aria-hidden="true"><img src="assets/img/fractal.webp" width="800" height="500" alt=""></a>
-          <h3><a href="Projects/fractal/fractal.html">Fractal explorer</a></h3>
-          <p>Branching patterns you set yourself, and the Mandelbrot and Julia sets.</p>
-          <p class="links"><a href="Projects/fractal/simple_fractal.html">Simple fractals</a> <a href="Projects/fractal/complex_fractal.html">Complex fractals</a></p>
-        </li>
-        <li class="project">
-          <a class="shot" href="#terminal" data-play="tictactoe" tabindex="-1" aria-hidden="true"><img src="assets/img/tictactoe.webp" width="800" height="500" alt="" loading="lazy"></a>
-          <h3><a href="#terminal" data-play="tictactoe">Tic-tac-toe</a></h3>
-          <p>A two-player game drawn in text. It started in Python and now runs in the terminal on this page.</p>
-        </li>
-        <li class="project">
-          <a class="shot" href="Projects/Sudoku/sudoku.html" tabindex="-1" aria-hidden="true"><img src="assets/img/minesweeper.webp" width="800" height="500" alt="" loading="lazy"></a>
-          <h3><a href="Projects/Sudoku/sudoku.html">Minesweeper</a></h3>
-          <p>The classic, in three sizes. It was written with a Java backend and now runs entirely in the browser.</p>
-        </li>
-      </ul>
-    </section>
+    <div class="ttt-pad" id="ttt-pad" role="group" aria-label="Tic-tac-toe controls" hidden>
+      <button class="btn" type="button" data-key="ArrowLeft" aria-label="Left">&larr;</button>
+      <button class="btn" type="button" data-key="ArrowUp" aria-label="Up">&uarr;</button>
+      <button class="btn" type="button" data-key="ArrowDown" aria-label="Down">&darr;</button>
+      <button class="btn" type="button" data-key="ArrowRight" aria-label="Right">&rarr;</button>
+      <button class="btn btn-main place" type="button" data-key="Enter">Place</button>
+      <button class="btn" type="button" data-key="r">Restart</button>
+      <button class="btn" type="button" data-key="Escape">Quit</button>
+    </div>
   </main>
-
-  <footer class="site-foot">
-    <div class="wrap">
-      <a href="https://mikkel-frandsen.github.io/Portfolio/">Main site</a>
-      <a href="https://github.com/Mikkel-Frandsen/Y1Y2-redesign">Source on GitHub</a>
-    </div>
-  </footer>
 
   <script src="Projects/Terminal_Games/tictactoe.js"></script>
   <script src="assets/js/terminal.js"></script>

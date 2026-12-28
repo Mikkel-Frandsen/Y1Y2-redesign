@@ -4,7 +4,7 @@ Projects Mikkel Frandsen built in the first two years of studying computer scien
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | Front page: project list and web terminal |
+| `index.html` | The web terminal, which opens the projects |
 | `assets/` | Shared styles, the terminal script and images |
 | `Projects/flowfields/` | Flow field |
 | `Projects/fractal/` | Simple and complex fractals |
@@ -20,6 +20,6 @@ cd ..
 python3 -m http.server 8000
 ```
 
-Then open <http://localhost:8000/Y1Y2-redesign/>.
+Then open <http://localhost:8000/Y1Y2-redesign/>. Opening `index.html` directly from disk works too.
 
 simplex-noise 2.4.0 (MIT) is included in `Projects/flowfields/js/vendor/`, so there is nothing to install.
