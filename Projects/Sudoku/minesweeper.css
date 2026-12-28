@@ -113,6 +113,7 @@
 .flag-mode { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
 .flag-mode input { width: 20px; height: 20px; margin: 0; accent-color: var(--accent); }
 #message { font-weight: 700; color: #ff8a7a; }
+#message.won { color: #6fd08c; }
 
 /* Larger boards scroll sideways on narrow screens */
 #boardContainer { overflow-x: auto; padding-bottom: 12px; }
